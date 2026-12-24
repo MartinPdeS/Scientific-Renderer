@@ -1,0 +1,40 @@
+show_description: false
+introduction: |-
+  Render indexed meshes and physical fields in a local Three.js viewport.
+sections:
+- title: Installation
+  content: |-
+    .. code-block:: console
+
+       python -m pip install Scientific-Renderer
+
+    Export the browser module locally.
+
+    .. code-block:: python
+
+       from pathlib import Path
+       from scientific_renderer import browser_module
+
+       Path("scientific-renderer.js").write_bytes(browser_module())
+
+    Serve the file as JavaScript alongside your page. The browser needs no network access to a package registry.
+
+    Browser example
+    ---------------
+
+    Give the viewport a nonzero width and height. Coordinates use one consistent physical unit about the origin. Keep borrowed buffers immutable until clear or dispose. Call viewport.dispose() on unmount.
+
+    .. code-block:: javascript
+
+       import { mountViewport } from "./scientific-renderer.js";
+
+       const domain = [6, 6, 4]; // full extents in mm
+       const viewport = mountViewport(document.querySelector("#view"), { size: Math.max(...domain) });
+       viewport.add({
+         type: "indexed",
+         positions: new Float32Array([-2, -2, 0, 2, -2, 0, 0, 2, 0]),
+         indices: new Uint16Array([0, 1, 2]),
+         color: "#47bfa8",
+       }, domain);
+       viewport.draw();
+       viewport.rig.focus("z");

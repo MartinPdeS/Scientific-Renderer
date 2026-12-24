@@ -1,0 +1,4 @@
+* text=auto
+docs/** linguist-documentation
+scientific_renderer/assets/** linguist-generated
+frontend/package-lock.json linguist-generated

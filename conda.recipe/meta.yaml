@@ -1,0 +1,31 @@
+package:
+  name: scientific-renderer
+  version: "0.1.0"
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.12
+    - pip
+    - setuptools >=77
+  run:
+    - python >=3.12
+
+test:
+  imports:
+    - scientific_renderer
+  commands:
+    - python -c "import scientific_renderer; assert scientific_renderer.browser_module()"
+
+about:
+  home: https://github.com/MartinPdeS/Scientific-Renderer
+  license: MIT
+  license_file: LICENSE
+  summary: Render indexed meshes and physical fields in a local Three.js viewport
