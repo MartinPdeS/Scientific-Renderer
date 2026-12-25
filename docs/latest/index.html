@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scientific Renderer &#8212; Scientific Renderer 0.1.0 documentation</title>
+    <title>Scientific Renderer &#8212; Scientific Renderer 0.2.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=38b66d78"></script>
+    <script src="_static/documentation_options.js?v=95e61db4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,7 +48,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/Scientific-Renderer/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,7 +59,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0" />
+  <meta name="docsearch:version" content="0.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -470,6 +470,23 @@ triangle indices for indexed layers. For segments, supply endpoint pairs.</p></l
 owns HTML annotations, picking policy and physical interpretation.</p></li>
 </ul>
 </section>
+<section id="volume-integration-and-sections">
+<h2>Volume integration and sections<a class="headerlink" href="#volume-integration-and-sections" title="Link to this heading">#</a></h2>
+<p>A volume stores a Float32Array with x varying fastest. Set threshold
+zero and extinction in inverse world units per concentration unit for
+nonnegative concentration fields. The shader accumulates 128 midpoint
+samples along each orthographic ray. For a uniform slab of thickness
+L, concentration c and coefficient k, opacity approaches
+1 − exp(−k c L). The palette colors the contribution of each sample.
+This model omits multiple scattering. Without a coefficient the transfer
+uses normalized scalar intensity for visualization.</p>
+<p>Set a volume plane [nx, ny, nz, d] to retain the positive half-space
+n · x + d ≥ 0. For native line and indexed triangle materials call
+viewport.clip(normal, offset) with a world-space distance. Call
+viewport.clip() to restore the full view. The streamTube function
+accepts a path of XYZ samples and radius in the same units. Dispose
+of the returned geometry when replacing a path.</p>
+</section>
 </section>
 
 
@@ -506,6 +523,7 @@ owns HTML annotations, picking policy and physical interpretation.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serve-a-local-copy">Serve a local copy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-example">Browser example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-both-studios">Working with both Studios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-integration-and-sections">Volume integration and sections</a></li>
 </ul>
   </nav></div>
 
