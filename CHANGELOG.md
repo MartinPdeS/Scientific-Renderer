@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 - Integrate volume attenuation along world-space rays, clip mesh layers and share stream tube geometry.
 
 - Respect scalar surface opacity when rendering nested isosurfaces.
@@ -10,5 +12,6 @@
 
 - Render indexed meshes and physical fields in a local Three.js viewport.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.2.0
 [0.1.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.1.0
