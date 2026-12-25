@@ -9,3 +9,6 @@
 ## [0.1.0] - 2026-12-24
 
 - Render indexed meshes and physical fields in a local Three.js viewport.
+
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.1.0
