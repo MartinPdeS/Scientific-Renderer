@@ -19,10 +19,12 @@ sections:
 
     Serve the file as JavaScript alongside your page. The browser needs no network access to a package registry.
 
+    For scalar volumes, samples run fastest along x. Set extinction in inverse world units per scalar unit to integrate Beer–Lambert attenuation through the actual ray length. Use threshold zero for nonnegative concentrations. Omit extinction for normalized display opacity. A plane [nx, ny, nz, d] retains points where n · x + d ≥ 0. For native mesh layers call viewport.clip(normal, offset), and viewport.clip() to reset.
+
     Browser example
     ---------------
 
-    Give the viewport a nonzero width and height. Coordinates use one consistent physical unit about the origin. Keep borrowed buffers immutable until clear or dispose. Call viewport.dispose() on unmount.
+    Give the viewport a nonzero width and height. Coordinates use one consistent physical unit about the origin. For nested scalar surfaces, set opacity below one on the outer shells and keep the core opaque. Keep borrowed buffers immutable until clear or dispose. Call viewport.dispose() on unmount.
 
     .. code-block:: javascript
 

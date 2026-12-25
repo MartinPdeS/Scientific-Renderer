@@ -51,3 +51,23 @@ depths to centered coordinates before passing typed arrays to the renderer.
   ``comparison: true``. Dispose both mounts before disposing the shared rig.
 * ``captureScene(viewport.canvas, 2048)`` captures WebGL content. The host
   owns HTML annotations, picking policy and physical interpretation.
+
+
+Volume integration and sections
+-------------------------------
+
+A volume stores a Float32Array with x varying fastest. Set threshold
+zero and extinction in inverse world units per concentration unit for
+nonnegative concentration fields. The shader accumulates 128 midpoint
+samples along each orthographic ray. For a uniform slab of thickness
+L, concentration c and coefficient k, opacity approaches
+1 − exp(−k c L). The palette colors the contribution of each sample.
+This model omits multiple scattering. Without a coefficient the transfer
+uses normalized scalar intensity for visualization.
+
+Set a volume plane [nx, ny, nz, d] to retain the positive half-space
+n · x + d ≥ 0. For native line and indexed triangle materials call
+viewport.clip(normal, offset) with a world-space distance. Call
+viewport.clip() to restore the full view. The streamTube function
+accepts a path of XYZ samples and radius in the same units. Dispose
+of the returned geometry when replacing a path.

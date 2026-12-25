@@ -7,7 +7,7 @@ const renderer = await build({
 });
 for (const path of Object.keys(renderer.metafile.inputs))
   assert(/^(src\/|(?:.*\/)?node_modules\/three\/)/.test(path.replaceAll("\\", "/")), "Unexpected renderer dependency " + path);
-const { buildLayer } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
+const { buildLayer, streamTube } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
 const xyz = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
 const indices = new Uint32Array([0, 1, 2]);
 const surface = buildLayer({ type: "indexed", positions: xyz, indices, color: "#ffffff" }, [1,1,1], false);
@@ -19,3 +19,22 @@ assert.equal(wire.geometry.attributes.position.array, endpoints);
 assert.throws(() => buildLayer({ type: "segments", positions: xyz }, [1,1,1], false), /Incomplete/);
 
 assert.throws(() => buildLayer({type:"indexed",positions:xyz,indices:new Uint32Array([0,1]),color:"#fff"},[1,1,1],false), /Incomplete triangle/);
+
+for (const opacity of [0.2, 1]) {
+  const shell = buildLayer({
+    type: "surface", points: [[0,0,0],[1,0,0],[0,1,0]], triangles: [[0,1,2]],
+    intensity: [1,2,3], opacity, relief: true,
+    scale: {stops:[[0,"#000"],[1,"#fff"]], min:1, max:3, unit:"K", log:false},
+  }, [1,1,1], false);
+  assert.equal(shell.material.uniforms.surfaceAlpha.value, opacity);
+  assert.equal(shell.material.transparent, opacity < 1);
+  assert.equal(shell.material.depthWrite, opacity === 1);
+  shell.material.dispose();
+  shell.geometry.dispose();
+}
+
+assert.equal(streamTube([[0,0,0],[1,0,0]],0.02).geometry.attributes.position.count,14);
+const fog={type:"volume",dimensions:[2,2,2],samples:new Float32Array(8).fill(1),threshold:0,extinction:2,
+  scale:{min:0,max:1,stops:[[0,"#000000"],[1,"#ffffff"]],unit:"",log:false}};
+assert.equal(buildLayer(fog,[1,1,1],true).material.uniforms.extinction.value,2);
+assert.throws(()=>buildLayer({...fog,extinction:-1},[1,1,1],true));
