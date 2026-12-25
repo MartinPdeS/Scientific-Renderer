@@ -71,3 +71,5 @@ viewport.clip(normal, offset) with a world-space distance. Call
 viewport.clip() to restore the full view. The streamTube function
 accepts a path of XYZ samples and radius in the same units. Dispose
 of the returned geometry when replacing a path.
+
+Use streamTube(points, radius, "samples") for one ring at every input point. Use tubeValue(values, hit.uv.x) to display interpolated field values along the tube. Interpolation describes the rendered samples only.
