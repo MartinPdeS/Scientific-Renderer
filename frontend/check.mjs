@@ -7,7 +7,7 @@ const renderer = await build({
 });
 for (const path of Object.keys(renderer.metafile.inputs))
   assert(/^(src\/|(?:.*\/)?node_modules\/three\/)/.test(path.replaceAll("\\", "/")), "Unexpected renderer dependency " + path);
-const { buildLayer, streamTube } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
+const { buildLayer, streamTube, tubeValue } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
 const xyz = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
 const indices = new Uint32Array([0, 1, 2]);
 const surface = buildLayer({ type: "indexed", positions: xyz, indices, color: "#ffffff" }, [1,1,1], false);
@@ -38,3 +38,8 @@ const fog={type:"volume",dimensions:[2,2,2],samples:new Float32Array(8).fill(1),
   scale:{min:0,max:1,stops:[[0,"#000000"],[1,"#ffffff"]],unit:"",log:false}};
 assert.equal(buildLayer(fog,[1,1,1],true).material.uniforms.extinction.value,2);
 assert.throws(()=>buildLayer({...fog,extinction:-1},[1,1,1],true));
+
+const sampled = streamTube([[0,0,0],[0.1,0,0],[1,0,0]],0.02,"samples");
+assert.ok(Math.abs(sampled.geometry.attributes.position.getX(7)-0.1)<1e-6);
+assert.equal(tubeValue([0,2,10],0.75),6);
+assert.equal(tubeValue([0,2,10],1),10);

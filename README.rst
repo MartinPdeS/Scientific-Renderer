@@ -56,6 +56,8 @@ Give the viewport a nonzero width and height. Coordinates use one consistent phy
    viewport.draw();
    viewport.rig.focus("z");
 
+For trajectories with nonuniform steps, use streamTube with sampling set to "samples" and interpolate values with tubeValue at the hit UV coordinate.
+
 Contributing
 ------------
 

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align trajectory rings and interpolated field readings with nonuniform samples.
+
 ## [0.2.0] - 2026-12-25
 
 - Integrate volume attenuation along world-space rays, clip mesh layers and share stream tube geometry.
