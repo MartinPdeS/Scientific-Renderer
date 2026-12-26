@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scientific Renderer &#8212; Scientific Renderer 0.3.0 documentation</title>
+    <title>Scientific Renderer &#8212; Scientific Renderer 0.4.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=f129cdf0"></script>
+    <script src="_static/documentation_options.js?v=1437fa6d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,7 +48,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/Scientific-Renderer/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.3.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,7 +59,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -487,6 +487,11 @@ viewport.clip() to restore the full view. The streamTube function
 accepts a path of XYZ samples and radius in the same units. Dispose
 of the returned geometry when replacing a path.</p>
 <p>Use streamTube(points, radius, “samples”) for one ring at every input point. Use tubeValue(values, hit.uv.x) to display interpolated field values along the tube. Interpolation describes the rendered samples only.</p>
+<p>For a volume layer, set <code class="docutils literal notranslate"><span class="pre">transfer</span></code> to three opacity weights in
+the range zero to one. The renderer interpolates between the weights
+at the bottom, midpoint and top of the normalized scale. The default
+is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.5,</span> <span class="pre">1]</span></code>. These weights control display opacity. Use
+<code class="docutils literal notranslate"><span class="pre">extinction</span></code> separately for physical attenuation.</p>
 </section>
 </section>
 
