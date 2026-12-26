@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add configurable three-point opacity transfer functions to volume layers.
+
 ## [0.3.0] - 2026-12-25
 
 - Align trajectory rings and interpolated field readings with nonuniform samples.

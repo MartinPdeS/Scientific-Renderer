@@ -73,3 +73,9 @@ accepts a path of XYZ samples and radius in the same units. Dispose
 of the returned geometry when replacing a path.
 
 Use streamTube(points, radius, "samples") for one ring at every input point. Use tubeValue(values, hit.uv.x) to display interpolated field values along the tube. Interpolation describes the rendered samples only.
+
+For a volume layer, set ``transfer`` to three opacity weights in
+the range zero to one. The renderer interpolates between the weights
+at the bottom, midpoint and top of the normalized scale. The default
+is ``[0, 0.5, 1]``. These weights control display opacity. Use
+``extinction`` separately for physical attenuation.

@@ -43,3 +43,6 @@ const sampled = streamTube([[0,0,0],[0.1,0,0],[1,0,0]],0.02,"samples");
 assert.ok(Math.abs(sampled.geometry.attributes.position.getX(7)-0.1)<1e-6);
 assert.equal(tubeValue([0,2,10],0.75),6);
 assert.equal(tubeValue([0,2,10],1),10);
+
+assert.deepEqual(buildLayer({...fog,transfer:[1,.3,0]},[1,1,1],true).material.uniforms.transfer.value.toArray(),[1,.3,0]);
+assert.throws(()=>buildLayer({...fog,transfer:[0,1,2]},[1,1,1],true),/opacity/);
