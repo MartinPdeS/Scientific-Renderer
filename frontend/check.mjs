@@ -7,7 +7,7 @@ const renderer = await build({
 });
 for (const path of Object.keys(renderer.metafile.inputs))
   assert(/^(src\/|(?:.*\/)?node_modules\/three\/)/.test(path.replaceAll("\\", "/")), "Unexpected renderer dependency " + path);
-const { buildLayer, streamTube, tubeValue } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
+const { buildLayer, streamTube, tubeValue, traceStreamline, fraction, GridRenderer } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
 const xyz = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
 const indices = new Uint32Array([0, 1, 2]);
 const surface = buildLayer({ type: "indexed", positions: xyz, indices, color: "#ffffff" }, [1,1,1], false);
@@ -46,3 +46,18 @@ assert.equal(tubeValue([0,2,10],1),10);
 
 assert.deepEqual(buildLayer({...fog,transfer:[1,.3,0]},[1,1,1],true).material.uniforms.transfer.value.toArray(),[1,.3,0]);
 assert.throws(()=>buildLayer({...fog,transfer:[0,1,2]},[1,1,1],true),/opacity/);
+
+const vectorAt=([x])=>Math.abs(x)<=1?{dir:[1,0,0],magnitude:3,norm:2}:undefined;
+const path=traceStreamline([0,0,0],.5,vectorAt);
+assert.deepEqual(path.points.map(p=>p[0]),[-1,-.5,0,.5,1]);
+assert.deepEqual(traceStreamline([0,0,0],.5,vectorAt,(d,v)=>d/v).seconds,[0,.25,.5]);
+assert.equal(fraction(0,-10,10,false,.1),.5);
+const plot={view:"Slice",size:[4,4,2],planes:[.5,.5,.75],axis:2,
+  camera:{center:[50,50],scale:20,right:[1,0,0],down:[0,1,0],ray:[0,0,1],perspective:0}};
+assert.deepEqual(GridRenderer.prototype.pick.call({plot},50,50),[.5,.5,.75]);
+assert.equal(GridRenderer.prototype.pick.call({plot},100,50),undefined);
+plot.oblique=true;
+plot.cut=[1,0,1,0];
+assert.deepEqual(GridRenderer.prototype.pick.call({plot},60,50),[.625,.5,.25]);
+plot.view="Clip";
+assert.deepEqual(GridRenderer.prototype.pick.call({plot},60,50),[.625,.5,.25]);
