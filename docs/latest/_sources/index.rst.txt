@@ -59,7 +59,8 @@ Volume integration and sections
 A volume stores a Float32Array with x varying fastest. Set threshold
 zero and extinction in inverse world units per concentration unit for
 nonnegative concentration fields. The shader accumulates 128 midpoint
-samples along each orthographic ray. For a uniform slab of thickness
+samples along each viewing ray. By default rays are parallel. With
+``perspective: true`` in ``mountViewport``, rays originate at the camera. For a uniform slab of thickness
 L, concentration c and coefficient k, opacity approaches
 1 − exp(−k c L). The palette colors the contribution of each sample.
 This model omits multiple scattering. Without a coefficient the transfer
