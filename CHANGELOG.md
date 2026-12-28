@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add perspective projection with matched framing, synchronized zoom and perspective-aware volume rays.
+
 ## [0.4.0] - 2026-12-26
 
 - Add configurable three-point opacity transfer functions to volume layers.
