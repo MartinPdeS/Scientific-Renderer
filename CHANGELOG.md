@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-29
+
 ## [0.5.0] - 2026-12-28
 
 - Add perspective projection with matched framing, synchronized zoom and perspective-aware volume rays.
@@ -24,7 +26,8 @@
 
 - Render indexed meshes and physical fields in a local Three.js viewport.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.1
 [0.5.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.0
 [0.4.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.4.0
 [0.3.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.3.0
