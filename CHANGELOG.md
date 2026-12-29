@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-29
+
 - Zoom toward picked points in perspective and orthographic views. Pan with the middle mouse button, frame individual objects and use opposite axis views.
 - Refresh the drawing buffer when capturing a full-resolution scene.
 
@@ -29,7 +31,8 @@
 
 - Render indexed meshes and physical fields in a local Three.js viewport.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.2
 [0.5.1]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.1
 [0.5.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.0
 [0.4.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.4.0
