@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Zoom toward picked points in perspective and orthographic views. Pan with the middle mouse button, frame individual objects and use opposite axis views.
+- Refresh the drawing buffer when capturing a full-resolution scene.
+
 ## [0.5.1] - 2026-12-29
 
 ## [0.5.0] - 2026-12-28
