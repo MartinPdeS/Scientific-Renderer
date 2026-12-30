@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+
 - Pick the first visible isosurface and apply matching grid clipping bounds and sampling density to probes and GPU rendering. Cache uniform locations and reuse typed grid data.
 
 ## [0.5.2] - 2026-12-29
@@ -33,7 +35,8 @@
 
 - Render indexed meshes and physical fields in a local Three.js viewport.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.6.0
 [0.5.2]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.2
 [0.5.1]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.1
 [0.5.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.0
