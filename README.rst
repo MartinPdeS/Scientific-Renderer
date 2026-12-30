@@ -6,6 +6,7 @@ Scientific-Renderer
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
 Render indexed meshes and physical fields in a local Three.js viewport.
+Grid probes on isosurfaces follow the first threshold crossing along the viewing ray. Integrated volume probes report the top face. Set GridPlot.bounds to normalized lower XYZ followed by upper XYZ. Choose 64, 112 or 224 ray steps for preview, standard or high quality.
 
 |mps-docs| |mps-python|
 

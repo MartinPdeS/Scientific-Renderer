@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pick the first visible isosurface and apply matching grid clipping bounds and sampling density to probes and GPU rendering. Cache uniform locations and reuse typed grid data.
+
 ## [0.5.2] - 2026-12-29
 
 - Zoom toward picked points in perspective and orthographic views. Pan with the middle mouse button, frame individual objects and use opposite axis views.
