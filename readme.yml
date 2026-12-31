@@ -3,6 +3,12 @@ introduction: |-
   Render indexed meshes and physical fields in a local Three.js viewport.
   Grid probes on isosurfaces follow the first threshold crossing along the viewing ray. Integrated volume probes report the top face. Set GridPlot.bounds to normalized lower XYZ followed by upper XYZ. Choose 64, 112 or 224 ray steps for preview, standard or high quality.
 sections:
+- title: Optical fields
+  content: |-
+    Volume layers accept a second Float32Array named quadrature on the same grid. The opticalMode uniform selects scalar (1), phase (2) or instantaneous signed field (3). Use radians for angle and a positive amplitude reference for gain.
+- title: Interactive quality
+  content: |-
+    Use refineVolume to adjust sampling during navigation and return to the selected quality after movement. Call its cleanup callback on unmount. transparentShells blends intersecting isosurfaces in a half-float target with approximate depth weights. Supply a fallback when floating point render targets are unavailable. Phase layers support amplitude brightness and periodic phase-front bands.
 - title: Installation
   content: |-
     .. code-block:: console

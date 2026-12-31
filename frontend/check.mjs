@@ -7,7 +7,7 @@ const renderer = await build({
 });
 for (const path of Object.keys(renderer.metafile.inputs))
   assert(/^(src\/|(?:.*\/)?node_modules\/three\/)/.test(path.replaceAll("\\", "/")), "Unexpected renderer dependency " + path);
-const { buildLayer, streamTube, tubeValue, traceStreamline, fraction, GridRenderer } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
+const { previewSteps, buildLayer, streamTube, tubeValue, traceStreamline, fraction, GridRenderer } = await import("data:text/javascript;base64," + Buffer.from(renderer.outputFiles[0].contents).toString("base64"));
 const xyz = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
 const indices = new Uint32Array([0, 1, 2]);
 const surface = buildLayer({ type: "indexed", positions: xyz, indices, color: "#ffffff" }, [1,1,1], false);
@@ -76,3 +76,12 @@ assert.ok(Math.abs(GridRenderer.prototype.pick.call({plot},50,50)[2]-.4)<1e-10);
 assert.equal(GridRenderer.prototype.pick.call({plot},71,50),undefined);
 plot.view="Surface";
 assert.equal(GridRenderer.prototype.pick.call({plot},50,50)[2],.75);
+assert.throws(()=>buildLayer({...fog,quadrature:new Float32Array(2)},[1,1,1],true),/complex grids/);
+const phasor=buildLayer({...fog,quadrature:new Float32Array(8).fill(-1)},[1,1,1],true);
+assert.equal(phasor.material.uniforms.quadrature.value.image.data[0],-1);
+assert.equal(phasor.material.uniforms.raySteps.value,128);
+phasor.material.dispose();
+
+assert.equal(previewSteps(64,40,112),48);
+assert.equal(previewSteps(24,90,112),24);
+assert.equal(previewSteps(80,10,80),80);

@@ -17,6 +17,16 @@ Documentation
 Use the `Scientific-Renderer documentation <https://martinpdes.github.io/Scientific-Renderer/docs/latest/>`__ to work through
 examples and look up the inputs and return values of individual functions.
 
+Optical fields
+--------------
+
+Volume layers accept a second Float32Array named quadrature on the same grid. The opticalMode uniform selects scalar (1), phase (2) or instantaneous signed field (3). Use radians for angle and a positive amplitude reference for gain.
+
+Interactive quality
+-------------------
+
+Use refineVolume to adjust sampling during navigation and return to the selected quality after movement. Call its cleanup callback on unmount. transparentShells blends intersecting isosurfaces in a half-float target with approximate depth weights. Supply a fallback when floating point render targets are unavailable. Phase layers support amplitude brightness and periodic phase-front bands.
+
 Installation
 ------------
 
