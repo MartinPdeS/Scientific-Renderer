@@ -13,6 +13,8 @@ with sync_playwright() as playwright:
             const api = await import(URL.createObjectURL(new Blob([source], {type:"text/javascript"})));
             const view = api.mountViewport(document.getElementById("view"), {size:2});
             const camera = view.camera;
+            // Keep the central pixel on the optical axis at every device pixel ratio.
+            view.gl.setPixelRatio(1);
             camera.position.set(0,0,6);
             camera.up.set(0,1,0);
             camera.lookAt(0,0,0);

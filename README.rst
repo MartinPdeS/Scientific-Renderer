@@ -17,6 +17,26 @@ Documentation
 Use the `Scientific-Renderer documentation <https://martinpdes.github.io/Scientific-Renderer/docs/latest/>`__ to work through
 examples and look up the inputs and return values of individual functions.
 
+Animate transport and compose scenes
+------------------------------------
+
+Use ``Transport`` with precomputed trajectories for GPU particle playback,
+illustrative smoke, ribbons and direction arrows. Supply elapsed seconds
+for nonuniform sampling. Reuse ``Backdrop`` for engineering environments
+and ``sampleScene`` for camera, opacity and section keyframes.
+
+Explore the optical field lab
+-----------------------------
+
+Run ``make lab`` in a checkout and open ``build/field-lab.html`` offline.
+Rotate a complex vortex, animate phase, clip its intensity and edit
+opacity over the histogram. Save the view as JSON or export a figure.
+
+For large meshes, use indexed nodal fields, worker-built spatial
+indices and persistent field buffers. Use ``make benchmark`` to compare
+probe latency and geometry storage on the same triangles. Run
+``make browser`` to check rendered values in Chromium.
+
 Optical fields
 --------------
 

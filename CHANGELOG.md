@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Add GPU trajectory displays, velocity diagnostics, WebGPU direction textures, scalar depth peeling, hardware lighting, test environments and camera keyframes.
+
+- Stream indexed nodal fields, accelerate picking in a worker and animate displacement in vertex shaders.
+- Render nodal tetrahedral sections and isosurfaces. Add clipping, optical field tools, volume playback and optional WebGPU and WebAssembly interpolation.
+- Add an offline field lab, tiled image capture, editable SVG labels, browser recording, diagnostics and paired picking benchmarks.
+
 ## [0.6.0] - 2026-12-30
 
 - Pick the first visible isosurface and apply matching grid clipping bounds and sampling density to probes and GPU rendering. Cache uniform locations and reuse typed grid data.

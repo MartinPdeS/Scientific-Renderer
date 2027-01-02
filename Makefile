@@ -7,7 +7,7 @@ RELEASE_KIND := $(filter major minor patch,$(MAKECMDGOALS))
 help:
 	@echo "Development: editable quality test coverage check docs build clean"
 	@echo "Maintenance: readme readme-check release-check tag release"
-	@echo "Browser: frontend frontend-check"
+	@echo "Browser: frontend frontend-check browser benchmark lab"
 
 coverage:
 	$(PYTHON) -m pytest --cov=scientific_renderer --cov-report=term-missing --cov-report=xml:coverage.xml
@@ -64,3 +64,14 @@ release:
 
 major minor patch:
 	@:
+
+.PHONY: benchmark browser lab
+benchmark:
+	cd frontend && node benchmark.mjs && node benchmark.mjs 708
+
+browser:
+	$(PYTHON) tools/check_volume.py
+	$(PYTHON) tools/check_lab.py
+
+lab:
+	$(PYTHON) tools/export_lab.py

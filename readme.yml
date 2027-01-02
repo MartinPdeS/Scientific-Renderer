@@ -3,6 +3,22 @@ introduction: |-
   Render indexed meshes and physical fields in a local Three.js viewport.
   Grid probes on isosurfaces follow the first threshold crossing along the viewing ray. Integrated volume probes report the top face. Set GridPlot.bounds to normalized lower XYZ followed by upper XYZ. Choose 64, 112 or 224 ray steps for preview, standard or high quality.
 sections:
+- title: Animate transport and compose scenes
+  content: |-
+    Use ``Transport`` with precomputed trajectories for GPU particle playback,
+    illustrative smoke, ribbons and direction arrows. Supply elapsed seconds
+    for nonuniform sampling. Reuse ``Backdrop`` for engineering environments
+    and ``sampleScene`` for camera, opacity and section keyframes.
+- title: Explore the optical field lab
+  content: |-
+    Run ``make lab`` in a checkout and open ``build/field-lab.html`` offline.
+    Rotate a complex vortex, animate phase, clip its intensity and edit
+    opacity over the histogram. Save the view as JSON or export a figure.
+
+    For large meshes, use indexed nodal fields, worker-built spatial
+    indices and persistent field buffers. Use ``make benchmark`` to compare
+    probe latency and geometry storage on the same triangles. Run
+    ``make browser`` to check rendered values in Chromium.
 - title: Optical fields
   content: |-
     Volume layers accept a second Float32Array named quadrature on the same grid. The opticalMode uniform selects scalar (1), phase (2) or instantaneous signed field (3). Use radians for angle and a positive amplitude reference for gain.

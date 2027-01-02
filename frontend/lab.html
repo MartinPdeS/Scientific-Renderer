@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Field lab · Scientific Renderer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #09121d;
+      color: #eef6fa;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      height: 64px;
+      border-bottom: 1px solid #293745;
+      padding: 0 24px;
+    }
+    header b {
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+    header b:before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-right: 12px;
+      border: 2px solid #65efdb;
+      transform: rotate(30deg);
+      vertical-align: -3px;
+      border-radius: 4px;
+    }
+    small,
+    footer,
+    output {
+      color: #acbdce;
+      font-size: 12px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      min-height: calc(100vh - 64px);
+    }
+    section {
+      position: relative;
+      min-width: 0;
+      background: radial-gradient(ellipse at 50% 50%, #162c46, transparent 73%);
+    }
+    #view {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0;
+      font-weight: 550;
+      letter-spacing: -0.8px;
+    }
+    aside {
+      background: #101d2b;
+      padding: 24px;
+      border-left: 1px solid #293745;
+    }
+    h2 {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      color: #75decf;
+      text-transform: uppercase;
+      margin: 0 0 15px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #2c3949;
+      margin: 21px 0;
+    }
+    button,
+    select {
+      font: inherit;
+      border: 1px solid #35495e;
+      background: #17283c;
+      color: inherit;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #6bcfc3;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    #play {
+      background: #79edda;
+      color: #09221e;
+      font-weight: 600;
+      flex: 1;
+    }
+    input[type="range"],
+    select {
+      width: 100%;
+      margin: 7px 0 12px;
+      accent-color: #70e1d1;
+    }
+    label {
+      display: block;
+    }
+    #caption,
+    footer {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      pointer-events: none;
+    }
+    #caption {
+      top: 22px;
+    }
+    footer {
+      bottom: 22px;
+    }
+    #key {
+      display: inline-block;
+      width: 150px;
+      height: 7px;
+      border-radius: 6px;
+      margin: 0 8px;
+      vertical-align: 1px;
+    }
+    #curve {
+      background: #0b1521;
+      border-radius: 6px;
+      margin: 8px 0;
+    }
+    .row button {
+      flex: 1;
+    }
+    @media (min-width: 721px) {
+      section {
+        position: sticky;
+        top: 0;
+        height: calc(100vh - 64px);
+      }
+      aside {
+        height: calc(100vh - 64px);
+        overflow-y: auto;
+      }
+    }
+    @media (max-width: 720px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section {
+        height: 54vh;
+      }
+      header {
+        padding: 0 14px;
+      }
+      #caption,
+      footer {
+        left: 14px;
+        right: 14px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      aside {
+        border-left: 0;
+      }
+      footer small {
+        display: none;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      header,
+      main {
+        display: none;
+      }
+      #paper[hidden] {
+        display: block !important;
+        width: 100%;
+      }
+      #paper svg {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+  <header><b>Scientific Renderer</b><small>FIELD LAB &nbsp; / &nbsp; 01</small></header>
+  <div id="paper" hidden></div>
+  <main>
+    <section>
+      <div id="view"></div>
+      <div id="caption">
+        <h1>Optical vortex</h1>
+        <small>Analytic complex field · 96³ samples · normalized units</small>
+      </div>
+      <footer>
+        <span><span id="lo">−π</span><i id="key"></i><span id="hi">π rad</span></span
+        ><small>Drag to rotate · Scroll to zoom</small>
+      </footer>
+    </section>
+    <aside>
+      <h2>Field display</h2>
+      <label
+        >Quantity<select id="quantity">
+          <option>Phase</option>
+          <option>Instantaneous field</option>
+          <option>Intensity</option>
+        </select></label
+      >
+      <div class="row"><button id="play">Play phase</button><button id="reset">Reset camera</button></div>
+      <hr />
+      <h2>Section</h2>
+      <label
+        >Clip along z <output id="cutValue" style="float: right"></output
+        ><input type="range" min="-1" max=".99" step=".01" value="-1" id="cut"
+      /></label>
+      <label
+        >Threshold <output id="thresholdValue" style="float: right"></output
+        ><input type="range" min="0" max=".95" step=".01" value=".06" id="threshold"
+      /></label>
+      <hr />
+      <h2>Opacity</h2>
+      <div id="curve"></div>
+      <small>Drag a handle. Double-click to add or remove a point. Bars show sample counts on a log scale.</small>
+      <hr />
+      <h2>Export</h2>
+      <div class="row">
+        <button id="png">4K PNG</button><button id="svg">SVG</button><button id="pdf">Print / PDF</button>
+      </div>
+      <p class="row"><button id="scene">Save scene</button><button id="open">Open scene</button></p>
+      <div class="row">
+        <button id="startPose">Set first view</button>
+        <input id="file" type="file" accept=".json" hidden /><button id="movie">Record 5 s</button>
+      </div>
+      <output id="message" role="status"></output>
+      <p>
+        <label><input id="timing" type="checkbox" /> Show performance</label>
+      </p>
+    </aside>
+  </main>
+  <script type="module">
+    import * as R from "../scientific_renderer/assets/scientific-renderer.js";
+    const el = (id) => document.getElementById(id);
+    const view = R.mountViewport(el("view"), { size: 2.55, label: "Optical vortex" });
+    const n = 96,
+      real = new Float32Array(n ** 3),
+      imag = new Float32Array(n ** 3),
+      intensity = new Float32Array(n ** 3),
+      amplitude = new Float32Array(n ** 3);
+    for (let i = 0; i < real.length; i++) {
+      const x = ((i % n) - 47.5) / 47.5,
+        y = ((Math.floor(i / n) % n) - 47.5) / 47.5,
+        z = (Math.floor(i / n / n) - 47.5) / 47.5;
+      const r = Math.hypot(x, y),
+        phase = Math.atan2(y, x) + z * 6.5 + 3 * r * r;
+      const a = 3 * r * Math.exp(0.5 - 4.5 * r * r - 1.6 * z ** 4);
+      real[i] = a * Math.cos(phase);
+      imag[i] = a * Math.sin(phase);
+      intensity[i] = a * a;
+      amplitude[i] = a;
+    }
+    const colors = [
+      ["#fc7371", "#ffcf70", "#40e5b3", "#42aeff", "#a376ff", "#fc7371"],
+      ["#399cff", "#edf4ff", "#ff5e3b"],
+      ["#18264a", "#1ca8bc", "#fff9af"],
+    ];
+    let removeEditor,
+      release,
+      layer,
+      angle = 0,
+      frame,
+      knots = [
+        [0, 0],
+        [0.28, 0.045],
+        [0.69, 0.32],
+        [1, 0.85],
+      ];
+    function update() {
+      const u = layer.material.uniforms;
+      u.angle.value = angle;
+      u.cutPlane.value.set(0, 0, 1, -Number(el("cut").value));
+      u.threshold.value = Number(el("threshold").value);
+      for (const id of ["cut", "threshold"]) el(id + "Value").value = Number(el(id).value).toFixed(2);
+      view.draw();
+    }
+    function load() {
+      release?.();
+      removeEditor?.();
+      view.clear();
+      const i = el("quantity").selectedIndex,
+        palette = colors[i],
+        limit = i === 0 ? Math.PI : 1;
+      const scale = {
+        min: i === 2 ? 0 : -limit,
+        max: limit,
+        unit: i === 0 ? "rad" : "",
+        log: false,
+        stops: palette.map((c, j) => [j / (palette.length - 1), c]),
+      };
+      layer = view.add(
+        {
+          type: "volume",
+          dimensions: [n, n, n],
+          samples: i === 2 ? intensity : real,
+          quadrature: i === 2 ? undefined : imag,
+          threshold: 0.055,
+          scale,
+        },
+        [2, 2, 2],
+      );
+      const u = layer.material.uniforms;
+      u.opticalMode.value = [2, 3, 0][i];
+      u.gain.value = 1;
+      u.brightness.value = 0.85;
+      u.fronts.value = i === 0 ? 1 : 0;
+      el("key").style.background = "linear-gradient(90deg," + palette.join(",") + ")";
+      el("lo").textContent = ["−π", "−1", "0"][i];
+      el("hi").textContent = i === 0 ? "π rad" : "1";
+      el("play").disabled = i === 2;
+      el("movie").disabled = i === 2 && !firstPose;
+      release = R.refineVolume(view, layer.material, "Balanced");
+      removeEditor = R.transferEditor(
+        el("curve"),
+        R.densityHistogram(i === 2 ? intensity : amplitude, 0, 1),
+        knots,
+        (p) => {
+          knots = p;
+          R.opacityCurve(layer.material, p);
+          update();
+        },
+      );
+    }
+    function save(blob, name) {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "vortex." + name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    }
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      el("play").textContent = "Play phase";
+    }
+    el("quantity").onchange = () => {
+      stop();
+      load();
+    };
+    el("play").onclick = () => {
+      if (frame) return stop();
+      el("play").textContent = "Pause";
+      let last = performance.now();
+      function tick(time) {
+        angle = (angle + (time - last) * 0.0015) % (2 * Math.PI);
+        last = time;
+        update();
+        frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    el("cut").oninput = el("threshold").oninput = update;
+    el("reset").onclick = () => view.rig.focus("iso");
+    el("timing").onchange = (e) =>
+      window.dispatchEvent(new CustomEvent("studio-render", { detail: { diagnostics: e.target.checked } }));
+    el("png").onclick = () => R.tiledImage(view, 3840).toBlob((b) => save(b, "png"));
+    function figure() {
+      return R.figureSVG([
+        {
+          image: R.tiledImage(view, 1800),
+          labels: [
+            { x: 0.04, y: 0.075, text: "Optical vortex · " + el("quantity").value },
+            {
+              x: 0.04,
+              y: 0.95,
+              text: el("lo").textContent + " to " + el("hi").textContent + "    /    z ≥ " + el("cutValue").value,
+            },
+          ],
+        },
+      ]);
+    }
+    el("pdf").onclick = () => {
+      const doc = new DOMParser().parseFromString(figure(), "image/svg+xml");
+      el("paper").replaceChildren(doc.documentElement);
+      window.print();
+    };
+    el("svg").onclick = () => save(new Blob([figure()], { type: "image/svg+xml" }), "svg");
+    let firstPose;
+    el("startPose").onclick = () => {
+      firstPose = firstPose
+        ? undefined
+        : {
+            position: view.camera.position.clone(),
+            orientation: view.camera.quaternion.clone(),
+            zoom: view.camera.zoom,
+          };
+      el("movie").disabled = el("quantity").selectedIndex === 2 && !firstPose;
+      el("startPose").textContent = firstPose ? "Clear first view" : "Set first view";
+      el("message").textContent = firstPose ? "Rotate or zoom to the last view, then record." : "";
+    };
+    el("scene").onclick = () =>
+      save(
+        new Blob(
+          [
+            JSON.stringify(
+              {
+                example: "optical-vortex/1",
+                pose: view.rig.pose,
+                quantity: el("quantity").value,
+                angle,
+                threshold: +el("threshold").value,
+                cut: +el("cut").value,
+                knots,
+              },
+              null,
+              2,
+            ),
+          ],
+          { type: "application/json" },
+        ),
+        "json",
+      );
+    el("open").onclick = () => el("file").click();
+    el("file").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 50000) throw Error();
+        const s = JSON.parse(await file.text());
+        if (
+          s.example !== "optical-vortex/1" ||
+          ![...el("quantity").options].some((o) => o.value === s.quantity) ||
+          ![s.angle, s.threshold, s.cut].every(Number.isFinite) ||
+          !Array.isArray(s.knots) ||
+          s.knots.length < 2 ||
+          !s.knots.every((k) => Array.isArray(k) && k.length === 2 && k.every(Number.isFinite))
+        )
+          throw Error();
+        R.opacityCurve(layer.material, s.knots);
+        stop();
+        knots = s.knots;
+        angle = s.angle;
+        el("quantity").value = s.quantity;
+        el("threshold").value = s.threshold;
+        el("cut").value = s.cut;
+        view.rig.restore("iso", s.pose);
+        load();
+        el("message").textContent = "Scene restored";
+      } catch {
+        el("message").textContent = "Choose a valid vortex scene JSON file.";
+      }
+      e.target.value = "";
+    };
+    el("movie").onclick = async () => {
+      stop();
+      el("movie").disabled = true;
+      const end = {
+        position: view.camera.position.clone(),
+        orientation: view.camera.quaternion.clone(),
+        zoom: view.camera.zoom,
+      };
+      const first = firstPose;
+      const section = document.querySelector("main");
+      section.inert = true;
+      el("message").textContent = "Recording…";
+      try {
+        const format = MediaRecorder.isTypeSupported("video/mp4") ? "mp4" : "webm";
+        const initial = angle;
+        const blob = await R.recordView(
+          view,
+          5,
+          (t) => {
+            if (first) {
+              const eased = t * t * (3 - 2 * t);
+              const camera = view.camera;
+              camera.position.lerpVectors(first.position, end.position, eased);
+              camera.quaternion.slerpQuaternions(first.orientation, end.orientation, eased);
+              camera.zoom = first.zoom ** (1 - eased) * end.zoom ** eased;
+              camera.updateProjectionMatrix();
+            }
+            layer.material.uniforms.angle.value = initial + 2 * Math.PI * t;
+          },
+          format,
+        );
+        save(blob, format);
+        el("message").textContent = "Recording saved";
+      } catch {
+        el("message").textContent = "Video recording unavailable in this browser.";
+      } finally {
+        section.inert = false;
+        view.camera.position.copy(end.position);
+        view.camera.quaternion.copy(end.orientation);
+        view.camera.zoom = end.zoom;
+        view.camera.updateProjectionMatrix();
+        el("movie").disabled = false;
+        update();
+      }
+    };
+    load();
+  </script>
+</html>
