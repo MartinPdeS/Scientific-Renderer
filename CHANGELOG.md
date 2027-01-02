@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-02
+
 - Add GPU trajectory displays, velocity diagnostics, WebGPU direction textures, scalar depth peeling, hardware lighting, test environments and camera keyframes.
 
 - Stream indexed nodal fields, accelerate picking in a worker and animate displacement in vertex shaders.
@@ -41,7 +43,8 @@
 
 - Render indexed meshes and physical fields in a local Three.js viewport.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Renderer/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.7.0
 [0.6.0]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.6.0
 [0.5.2]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.2
 [0.5.1]: https://github.com/MartinPdeS/Scientific-Renderer/releases/tag/v0.5.1
