@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scientific Renderer &#8212; Scientific Renderer 0.4.0 documentation</title>
+    <title>Scientific Renderer &#8212; Scientific Renderer 0.7.0 documentation</title>
   
   
   
@@ -25,30 +25,30 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=1437fa6d"></script>
+    <script src="_static/documentation_options.js?v=b9678aa1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/Scientific-Renderer/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,7 +59,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.4.0" />
+  <meta name="docsearch:version" content="0.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -104,7 +104,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -119,7 +120,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -175,10 +176,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -191,15 +192,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
       
@@ -262,10 +263,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -323,15 +324,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-3"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
         
@@ -475,7 +476,8 @@ owns HTML annotations, picking policy and physical interpretation.</p></li>
 <p>A volume stores a Float32Array with x varying fastest. Set threshold
 zero and extinction in inverse world units per concentration unit for
 nonnegative concentration fields. The shader accumulates 128 midpoint
-samples along each orthographic ray. For a uniform slab of thickness
+samples along each viewing ray. By default rays are parallel. With
+<code class="docutils literal notranslate"><span class="pre">perspective:</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">mountViewport</span></code>, rays originate at the camera. For a uniform slab of thickness
 L, concentration c and coefficient k, opacity approaches
 1 − exp(−k c L). The palette colors the contribution of each sample.
 This model omits multiple scattering. Without a coefficient the transfer
@@ -492,6 +494,179 @@ the range zero to one. The renderer interpolates between the weights
 at the bottom, midpoint and top of the normalized scale. The default
 is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.5,</span> <span class="pre">1]</span></code>. These weights control display opacity. Use
 <code class="docutils literal notranslate"><span class="pre">extinction</span></code> separately for physical attenuation.</p>
+</section>
+<section id="field-lab">
+<h2>Field lab<a class="headerlink" href="#field-lab" title="Link to this heading">#</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lab</span></code> from a checkout and open <code class="docutils literal notranslate"><span class="pre">build/field-lab.html</span></code>.
+The page works offline. Rotate a normalized analytic vortex, play its
+phase, switch to intensity and drag a clipping plane. Double-click the
+histogram to add a knot. Drag it to adjust opacity, or double-click it
+again to remove it. Counts are logarithmic. The phase key wraps at ±π.
+The image illustrates a prescribed complex field without running a solver.</p>
+<p>The JSON scene saves the example identifier, camera, selected quantity,
+phase angle, transfer function and section settings. Open it again with
+<strong>Open scene</strong>. PNG and SVG capture the field canvas. SVG adds editable
+text. Recording uses an available browser MP4 or WebM encoder.</p>
+</section>
+<section id="renderer-architecture">
+<h2>Renderer architecture<a class="headerlink" href="#renderer-architecture" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OptiFEM Studio (vendored TS)           MomentRT Studio (bundled JS)
+                   |                    |
+                   +-- mountViewport ---+
+                             |
+   Camera and controls  ---&gt; Scene, layers and clipping
+                             |                   |
+                   WebGL 2 draw passes       Probe ray
+                     |          |                |
+              Field buffers   Depth       Worker-built BVH
+              and textures    targets     + original face IDs
+                     |
+           Optional frame interpolation
+           WebGPU compute / Wasm / JS
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">indexed:</span> <span class="pre">true</span></code> on continuous scalar surfaces without barycentric
+mesh-edge shaders. Each triangle starts with three zero-based vertex
+indices. Additional FEM tags stay on the original face. Per-cell values
+and face colors use separate vertices. Packed CAD surfaces above 200,000
+triangles can use a clustered preview during navigation. Scientific style
+keeps the original triangles. Probes always use the full mesh.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">add</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"surface"</span><span class="p">,</span><span class="w"> </span><span class="nx">indexed</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">points</span><span class="p">,</span><span class="w"> </span><span class="nx">triangles</span><span class="p">,</span><span class="w"> </span><span class="nx">intensity</span><span class="p">,</span><span class="w"> </span><span class="nx">scale</span>
+<span class="p">},</span><span class="w"> </span><span class="nx">domain</span><span class="p">);</span>
+<span class="nx">streamField</span><span class="p">(</span><span class="nx">surface</span><span class="p">.</span><span class="nx">geometry</span><span class="p">,</span><span class="w"> </span><span class="nx">nextValues</span><span class="p">);</span>
+<span class="nx">recolor</span><span class="p">(</span><span class="nx">surface</span><span class="p">.</span><span class="nx">material</span><span class="p">,</span><span class="w"> </span><span class="nx">nextScale</span><span class="p">);</span>
+<span class="nx">view</span><span class="p">.</span><span class="nx">draw</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Use immutable connectivity. Replace the layer if the topology changes.
+For displaced plots, pass one XYZ offset per rendered vertex to
+<code class="docutils literal notranslate"><span class="pre">displacement(mesh,</span> <span class="pre">offsets)</span></code>, then change <code class="docutils literal notranslate"><span class="pre">gain.value</span></code> and redraw.
+Picking is disabled while displaced. Dispose the binding before switching
+back to the undeformed view. The camera, original coordinates and solver
+data stay independent. Call <code class="docutils literal notranslate"><span class="pre">view.clear()</span></code> between scenes and
+<code class="docutils literal notranslate"><span class="pre">view.dispose()</span></code> on unmount. If supplying a shared rig, dispose it after
+all of its views close.</p>
+</section>
+<section id="inspection-and-presentation">
+<h2>Inspection and presentation<a class="headerlink" href="#inspection-and-presentation" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">view.sections(clipBox(low,</span> <span class="pre">high))</span></code> keeps the box interior. Supply
+up to six inward-facing Three.js planes, and optionally a second
+argument <code class="docutils literal notranslate"><span class="pre">{center,</span> <span class="pre">radius}</span></code> for a sphere on scalar and volume shaders.
+Scalar and volume cuts use layer-local coordinates. Native Three.js
+materials use world planes. Clear with <code class="docutils literal notranslate"><span class="pre">view.sections([])</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metricSection(points,</span> <span class="pre">nodes,</span> <span class="pre">bins,</span> <span class="pre">colors,</span> <span class="pre">{values,</span> <span class="pre">scale})</span></code> takes four
+vertex indices per tetrahedron, one bin per element and a linear nodal
+range. Set the cut uniform to the plane equation, or set <code class="docutils literal notranslate"><span class="pre">iso.value</span></code>
+to true and <code class="docutils literal notranslate"><span class="pre">level.value</span></code> to the desired field value. These generated
+triangles are display-only. The CPU function <code class="docutils literal notranslate"><span class="pre">tetraWeights</span></code> also
+supports quadratic fields on straight tetrahedra with midside nodes
+ordered 01, 12, 20, 03, 13, 23. Outside or degenerate cells return
+<code class="docutils literal notranslate"><span class="pre">undefined</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">poynting</span></code> uses peak phasors. <code class="docutils literal notranslate"><span class="pre">superpose</span></code> adds coherent modes at one
+frequency. <code class="docutils literal notranslate"><span class="pre">vortices</span></code> reports signed winding around sampled XY cells.
+Resolve phase changes below π per edge and exclude low-amplitude noise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lineProfile</span></code> returns physical distance and sampled values.
+<code class="docutils literal notranslate"><span class="pre">difference</span></code> requires aligned samples in matching units. Relative error
+divides by the absolute reference and returns NaN at a zero reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">studioLighting(view,</span> <span class="pre">parts,</span> <span class="pre">size)</span></code> adds environment reflections,
+a soft shadow receiver and feature edges to unlit CAD parts. Call
+its returned cleanup before clearing. Use Scientific style for color
+measurements. <code class="docutils literal notranslate"><span class="pre">linkViews</span></code> connects cameras with separate rigs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tiledImage(view,</span> <span class="pre">width,</span> <span class="pre">tileSize)</span></code> renders up to 64 megapixels.
+<code class="docutils literal notranslate"><span class="pre">figureSVG(panels,</span> <span class="pre">dpi,</span> <span class="pre">fontPt)</span></code> embeds raster panels with normalized
+label positions. <code class="docutils literal notranslate"><span class="pre">recordView</span></code> takes a duration in seconds and a
+callback with normalized time in [0, 1].</p></li>
+</ul>
+</section>
+<section id="volume-playback-and-performance">
+<h2>Volume playback and performance<a class="headerlink" href="#volume-playback-and-performance" title="Link to this heading">#</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">skipEmpty</span></code> to build an 8-cell maximum grid with an interpolation
+halo. Large scalar volumes enable this automatically for positive
+thresholds. Complex optical modes skip this optimization. Set
+<code class="docutils literal notranslate"><span class="pre">gradient</span></code> in [0, 1] to shade gradients. <code class="docutils literal notranslate"><span class="pre">opacityCurve</span></code> accepts
+increasing normalized knots including 0 and 1. Physical extinction
+overrides artistic opacity weights.</p>
+<p>Choose <code class="docutils literal notranslate"><span class="pre">streamVolume</span></code> for one texture allocation or
+<code class="docutils literal notranslate"><span class="pre">volumePlayback(material,</span> <span class="pre">bytes)</span></code> to keep additional immutable scalar
+frames resident. The latter evicts the least recently shown frame.
+Do not mix both policies on one material. Call <code class="docutils literal notranslate"><span class="pre">dispose()</span></code> to release
+cached frames. <code class="docutils literal notranslate"><span class="pre">frameInterpolator(&quot;webgpu&quot;)</span></code> interpolates equal-length
+packed arrays with explicit GPU readback. Its result includes the
+selected backend. Use <code class="docutils literal notranslate"><span class="pre">wasm</span></code> or <code class="docutils literal notranslate"><span class="pre">cpu</span></code> to avoid GPU transfer for small
+workloads. The embedded module is the base64 encoding of the output of
+<code class="docutils literal notranslate"><span class="pre">wat2wasm</span> <span class="pre">frontend/interpolate.wat</span></code> from wabt 1.0.37.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">benchmark</span></code> for alternating baseline and accelerated CPU picks
+on two synthetic surfaces. Each run checks face IDs and barycentric
+coordinates, discards ten warmups and reports 50 paired samples.
+Geometry bytes exclude the CPU index and driver overhead. With diagnostics
+enabled, <code class="docutils literal notranslate"><span class="pre">view.metrics</span></code> reports CPU submission, asynchronous GPU elapsed
+time where supported, draw counts and visible buffer payloads.
+Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">browser</span></code> with Playwright Chromium installed for rendered
+attenuation, clipping, deformation, worker and export checks.</p>
+</section>
+<section id="curved-boundaries-and-angular-data">
+<h2>Curved boundaries and angular data<a class="headerlink" href="#curved-boundaries-and-angular-data" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">quadraticBoundary(points,</span> <span class="pre">faces,</span> <span class="pre">values,</span> <span class="pre">subdivisions)</span></code> evaluates
+six-node triangular Lagrange shape functions for both XYZ and the
+nodal scalar. Supply each face in A, B, C, AB, BC, CA order. Pass
+the returned surface with a scale to the viewport. The sourceFaces
+array maps displayed triangles back to the original boundary.
+Repeat with twice the subdivisions to check display convergence.
+This changes display sampling only.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">radiationPattern(power,</span> <span class="pre">polarCount,</span> <span class="pre">azimuthCount)</span></code> with supplied
+far-field power samples in polar-major order. Include both poles and
+omit the repeated azimuth endpoint. Use consistent values at each
+pole. Radius is normalized by peak power. The field retains the input
+power for color mapping. The renderer does not derive a far field from
+near-field data.</p>
+</section>
+<section id="browser-benchmark-and-figure-output">
+<h2>Browser benchmark and figure output<a class="headerlink" href="#browser-benchmark-and-figure-output" title="Link to this heading">#</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tools/benchmark_viewport.py</span> <span class="pre">--large</span></code> to measure a 640 × 480
+canvas. On macOS, add <code class="docutils literal notranslate"><span class="pre">--metal</span></code> to request ANGLE Metal. Check the
+reported device before comparing runs. The benchmark warms five frames,
+rotates each scene, reads a central pixel, and checks geometry and texture
+counts after clearing. The synchronized timing includes readback. GPU
+queries are asynchronous and optional. A missing measurement is reported
+as null. Timings describe this scene and hardware, not an application’s
+interactive frame rate.</p>
+<p>In the field lab, choose <strong>Set first view</strong>, rotate to a second angle,
+then choose <strong>Record 5 s</strong>. The recording interpolates orientation and zoom.
+Use <strong>Print / PDF</strong> for the browser print dialog and <strong>SVG</strong> for editable
+labels. A scene JSON file captures the current pose, not the recording.</p>
+</section>
+<section id="transport-and-presentation">
+<h2>Transport and presentation<a class="headerlink" href="#transport-and-presentation" title="Link to this heading">#</a></h2>
+<p>Pass an array of lines to <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">Transport(lines,</span> <span class="pre">style,</span> <span class="pre">span,</span> <span class="pre">density,</span> <span class="pre">alpha)</span></code>.
+Each line provides XYZ points and one Three.js color or one color per sample.
+Optional strictly increasing seconds define transit time. Without times,
+<code class="docutils literal notranslate"><span class="pre">advance(t)</span></code> moves one sample sequence per unit interval. The renderer
+resamples each path at 192 times and caps the point count at 524288.
+Smoke spreads sprites for illustration. Ribbons use a transported frame
+and do not measure vorticity. Call <code class="docutils literal notranslate"><span class="pre">dispose()</span></code> when removing a layer.</p>
+<p><code class="docutils literal notranslate"><span class="pre">velocityInvariants</span></code> takes nine row-major velocity derivatives in inverse
+seconds. It returns curl, its magnitude and Q in inverse seconds squared.
+<code class="docutils literal notranslate"><span class="pre">lineConvolution</span></code> expects projected directions in pixel coordinates.
+Missing and zero vectors mask the texture.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sampleScene(keys,</span> <span class="pre">time)</span></code> interpolates a sorted sequence of camera poses,
+opacities and section offsets. Times use the caller’s playback clock.
+<code class="docutils literal notranslate"><span class="pre">Backdrop</span></code> uses the full domain extents and puts the floor below Z minimum.
+Keep this illustrative geometry separate from mesh picking and field export.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">computeConvolution</span></code> to request WebGPU acceleration of a projected
+direction texture. On unavailable adapters or allocation failure, use
+<code class="docutils literal notranslate"><span class="pre">lineConvolution</span></code> with the same grid. <code class="docutils literal notranslate"><span class="pre">peelFields</span></code> resolves up to four
+fragments per pixel on transparent scalar layers at up to 4194304 pixels
+per render target. Larger viewports use ordinary blending.</p>
+<p>Attach <code class="docutils literal notranslate"><span class="pre">hardwareEffects(view,</span> <span class="pre">span,</span> <span class="pre">strength)</span></code> after adding solid hardware.
+It computes screen-space contact shading, reflections and local bloom on
+opaque standard materials. The effect skips frames above 8388608 pixels.
+Screen-space reflections can only show objects inside the rendered frame.
+Dispose the returned callback before replacing the scene.</p>
+<p>For still scenes, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">publicationPNG(view,</span> <span class="pre">width,</span> <span class="pre">signal)</span></code> assembles a PNG
+in 256-row bands up to 16384 pixels per dimension. Pause animation before
+export. Provide an AbortSignal to cancel between bands.</p>
 </section>
 </section>
 
@@ -530,6 +705,13 @@ is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-example">Browser example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-both-studios">Working with both Studios</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-integration-and-sections">Volume integration and sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#field-lab">Field lab</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#renderer-architecture">Renderer architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspection-and-presentation">Inspection and presentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volume-playback-and-performance">Volume playback and performance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curved-boundaries-and-angular-data">Curved boundaries and angular data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-benchmark-and-figure-output">Browser benchmark and figure output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transport-and-presentation">Transport and presentation</a></li>
 </ul>
   </nav></div>
 
@@ -545,9 +727,9 @@ is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
